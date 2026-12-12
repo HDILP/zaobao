@@ -42,6 +42,31 @@
   const cleanWeiyu = (s) => String(s || '').replace(/^\s*【[^】]*】\s*/, '').trim();
 
   // ── 排版自适应：逐档试字号，按整块内容的真实高度判定装不装得下 ──
+  // 是否存在被裁切的速报条目（字体到位后重排可能让内容再次溢出）
+  function hasClipped(texts) {
+    return texts.some((el) => el.scrollHeight > el.clientHeight + 1);
+  }
+
+  // 显式加载页面用到的字体：document.fonts.ready 可能在字体被请求前就绪，
+  // 那样量到的会是回退字体宽度，排版就会失准并裁字。
+  async function ensureFonts() {
+    if (!document.fonts || !document.fonts.load) return;
+    const sample = '早报国家统计局今日微语速报0123456789';
+    const specs = [
+      '400 24px "LXGW WenKai TC"',
+      '400 24px "Noto Sans SC"',
+      '900 36px "Noto Sans SC"',
+      '600 40px "Noto Serif SC"',
+      '400 30px "JetBrains Mono"'
+    ];
+    try {
+      await Promise.all(specs.map((spec) => document.fonts.load(spec, sample)));
+    } catch (err) {
+      /* 某个字体不可用时忽略，退回系统字体 */
+    }
+    if (document.fonts.ready) await document.fonts.ready;
+  }
+
   function fitIndex() {
     const grid = $('pGrid');
     const poster = $('poster');
@@ -78,12 +103,27 @@
       chosen = chosen || { size, lh: r.lh, maxText: r.maxText };
     }
 
-    const lh = chosen.lh;
-    poster.style.setProperty('--idx-size', chosen.size + 'px');
-    poster.style.setProperty('--idx-lh', lh + 'px');
-    // 行数按真实需要给足，避免正常内容被截断
-    const lines = Math.max(2, Math.min(8, Math.ceil(chosen.maxText / lh)));
-    texts.forEach((el) => { el.style.webkitLineClamp = String(lines); });
+    const apply = (size, lh, maxText) => {
+      poster.style.setProperty('--idx-size', size + 'px');
+      poster.style.setProperty('--idx-lh', lh + 'px');
+      // 行数按真实需要给足，避免正常内容被截断
+      const lines = Math.max(2, Math.min(8, Math.ceil(maxText / lh)));
+      texts.forEach((el) => { el.style.webkitLineClamp = String(lines); });
+    };
+
+    apply(chosen.size, chosen.lh, chosen.maxText);
+
+    // 兜底：字体加载后的重排可能让内容再次溢出，继续缩字号直到没有裁切
+    let guard = 0;
+    void grid.offsetHeight;
+    while (guard < 8 && chosen.size > 13 && hasClipped(texts)) {
+      guard += 1;
+      const size = chosen.size - 1;
+      const r = measure(size);
+      chosen = { size, lh: r.lh, total: r.total, maxText: r.maxText };
+      apply(size, r.lh, r.maxText);
+      void grid.offsetHeight;
+    }
   }
 
   function render(data, meta) {
@@ -151,11 +191,9 @@
         throw new Error((json && (json.message || json.msg)) || ('HTTP ' + res.status));
       }
       render(json.data, { time: json.time });
-      // 必须等字体加载完再排版：否则字体到位后的重排会让字号失准
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      }
+      // 必须等字体真正加载完再排版：否则量到的是回退字体宽度，正文会被裁切
+      await ensureFonts();
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       fitIndex();
       // 抓图脚本据此读取数据日期与条数
       window.__POSTER_META__ = {
