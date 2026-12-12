@@ -15,6 +15,7 @@
   --sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif;
   --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", "SimSun", serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+  --kai: "LXGW WenKai TC", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", serif;
 
   --gutter: clamp(20px, 4vw, 48px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -394,6 +395,7 @@ p, h1, h2, ol, figure, blockquote { margin: 0; padding: 0; }
 }
 
 .news__text {
+  font-family: var(--kai);
   font-size: 16.5px;
   line-height: 1.85;
   text-align: justify;

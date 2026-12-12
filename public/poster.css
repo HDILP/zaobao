@@ -13,6 +13,7 @@
   --serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STZhongsong",
            "SimSun", serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --kai: "LXGW WenKai TC", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", serif;
 
   --idx-size: 28px;
   --idx-lh: 38px;
@@ -206,6 +207,9 @@ p, h1, h2, blockquote { margin: 0; padding: 0; }
 }
 
 .p-item-text {
+  font-family: var(--kai);
+  font-weight: 400;
+  letter-spacing: 0.01em;
   font-size: var(--idx-size);
   line-height: var(--idx-lh);
   display: -webkit-box;
