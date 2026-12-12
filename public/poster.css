@@ -1,0 +1,266 @@
+/* 海报版式：固定 1080×1440（3:4），一天的早报一页装下
+   排版在 poster.js 里按可用高度自动压缩字号，保证不溢出 */
+
+:root {
+  --paper: #eceae3;
+  --ink: #0c0c0b;
+  --muted: #858279;
+  --line: rgba(12, 12, 11, 0.18);
+  --accent: #c9f73a;
+
+  --sans: "Noto Sans SC", "Noto Sans CJK SC", "Noto Sans CJK", "Source Han Sans SC",
+          "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+  --serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STZhongsong",
+           "SimSun", serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --idx-size: 28px;
+  --idx-lh: 38px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #0c0c0b;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+p, h1, h2, blockquote { margin: 0; padding: 0; }
+
+.poster {
+  width: 1080px;
+  height: 1440px;
+  overflow: hidden;
+  padding: 52px 60px 40px;
+  background: var(--paper);
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+}
+
+/* ── 报头 ─────────────────────────────────────────── */
+.p-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.p-brand {
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.p-brand i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.p-meta { text-align: right; }
+
+.p-date {
+  font-family: var(--mono);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.p-issue {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+/* ── 今日题 ───────────────────────────────────────── */
+.p-daily {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 20px 0 4px;
+}
+
+.p-label {
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.p-daily-text {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+/* ── 头条 ─────────────────────────────────────────── */
+.p-lead { padding: 20px 0 4px; }
+
+.p-lead-label {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.2em;
+}
+
+.p-lead-label span:nth-child(2) { opacity: 0.5; }
+
+.p-lead-label b {
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.p-lead-text {
+  margin-top: 12px;
+  padding-left: 18px;
+  border-left: 6px solid var(--accent);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* ── 速报索引 ─────────────────────────────────────── */
+.p-index {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-top: 22px;
+  min-height: 0;
+}
+
+.p-index-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.p-index-head span:first-child {
+  font-family: var(--sans);
+  font-weight: 900;
+  font-size: 30px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.p-index-head span:last-child { margin-left: auto; }
+
+.p-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: auto;
+  column-gap: 40px;
+  align-content: start;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 10px;
+  align-content: start;
+  padding: 9px 0 7px;
+  border-bottom: 1px solid var(--line);
+  min-height: 0;
+}
+
+.p-item-no {
+  font-family: var(--mono);
+  font-size: 17px;
+  line-height: var(--idx-lh);
+  color: var(--muted);
+}
+
+.p-item-text {
+  font-size: var(--idx-size);
+  line-height: var(--idx-lh);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── 微语 ─────────────────────────────────────────── */
+.p-quote {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: start;
+  margin-top: 22px;
+  padding: 20px 0 0;
+  border-top: 2px solid var(--ink);
+}
+
+.p-quote-mark {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 76px;
+  line-height: 0.66;
+  color: var(--accent);
+}
+
+.p-quote-text {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.p-quote-label {
+  grid-column: 2;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+/* ── 页脚 ─────────────────────────────────────────── */
+.p-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  margin-top: 20px;
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}

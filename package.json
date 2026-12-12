@@ -1,12 +1,12 @@
 {
-  "name": "vercel-zaobao-project",
-  "version": "1.0.0",
-  "description": "Daily News fetch via Vercel Serverless Function",
-  "main": "api/zaobao.js",
-  "scripts": {
-    "start": "echo 'Run locally using Vercel CLI'"
+  "name": "zaobao",
+  "version": "2.0.0",
+  "private": true,
+  "description": "每日早报 · 静态站点 + 服务端数据代理",
+  "engines": {
+    "node": "22.x"
   },
-  "dependencies": {
-    "node-fetch": "^3.3.2"
+  "scripts": {
+    "start": "vercel dev"
   }
 }

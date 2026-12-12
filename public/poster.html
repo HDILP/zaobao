@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>今日早报 · 海报</title>
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.loli.net/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<article class="poster" id="poster">
+
+  <header class="p-head">
+    <h1 class="p-brand">今日早报<i></i></h1>
+    <div class="p-meta">
+      <p class="p-date" id="pDate">—</p>
+      <p class="p-issue" id="pIssue">—</p>
+    </div>
+  </header>
+
+  <section class="p-daily" id="pDaily" hidden>
+    <span class="p-label">今日题</span>
+    <p class="p-daily-text" id="pDailyText"></p>
+  </section>
+
+  <section class="p-lead">
+    <p class="p-lead-label"><span>头条</span><span>LEAD</span><b>01</b></p>
+    <p class="p-lead-text" id="pLeadText"></p>
+  </section>
+
+  <section class="p-index">
+    <h2 class="p-index-head"><span>速报</span><span>INDEX</span><span id="pCount"></span></h2>
+    <div class="p-grid" id="pGrid"></div>
+  </section>
+
+  <section class="p-quote" id="pQuote" hidden>
+    <p class="p-quote-mark" aria-hidden="true">“</p>
+    <blockquote class="p-quote-text" id="pQuoteText"></blockquote>
+    <p class="p-quote-label">微语 · WORD OF THE DAY</p>
+  </section>
+
+  <footer class="p-foot">
+    <span>数据来源 · ALAPI 每日早报</span>
+    <span id="pUpdated">—</span>
+  </footer>
+
+</article>
+<script src="poster.js"></script>
+</body>
+</html>
