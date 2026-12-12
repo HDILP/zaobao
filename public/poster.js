@@ -152,6 +152,13 @@
       }
       render(json.data, { time: json.time });
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      // 抓图脚本据此读取数据日期与条数
+      window.__POSTER_META__ = {
+        date: String(json.data.date || ''),
+        newsCount: normalizeNews(json.data.news).length,
+        headTitle: String(json.data.head_title || ''),
+        title: document.title
+      };
       window.__POSTER_READY__ = true;
       document.documentElement.dataset.posterReady = '1';
     } catch (err) {
