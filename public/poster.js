@@ -61,26 +61,28 @@
       void grid.offsetHeight; // 强制重排，让解除钳制生效
 
       let total = 0;
+      let maxText = 0;
       for (let r = 0; r < rows; r += 1) {
         const a = cells[2 * r];
         const b = cells[2 * r + 1];
         total += Math.max(a ? a.offsetHeight : 0, b ? b.offsetHeight : 0);
       }
-      return { lh, total };
+      texts.forEach((el) => { maxText = Math.max(maxText, el.scrollHeight); });
+      return { lh, total, maxText };
     };
 
     let chosen = null;
     for (let size = 28; size >= 16; size -= 1) {
       const r = measure(size);
-      if (r.total <= available) { chosen = { size, lh: r.lh }; break; }
-      chosen = chosen || { size, lh: r.lh };
+      if (r.total <= available) { chosen = { size, lh: r.lh, maxText: r.maxText }; break; }
+      chosen = chosen || { size, lh: r.lh, maxText: r.maxText };
     }
 
     const lh = chosen.lh;
     poster.style.setProperty('--idx-size', chosen.size + 'px');
     poster.style.setProperty('--idx-lh', lh + 'px');
-    // 兜底：万一还有超长条目，按单行上限截断，避免溢出画布
-    const lines = Math.max(2, Math.min(8, Math.floor((available / rows - 18) / lh)));
+    // 行数按真实需要给足，避免正常内容被截断
+    const lines = Math.max(2, Math.min(8, Math.ceil(chosen.maxText / lh)));
     texts.forEach((el) => { el.style.webkitLineClamp = String(lines); });
   }
 
@@ -128,8 +130,6 @@
     $('pUpdated').textContent = stamp && !isNaN(stamp)
       ? '接口更新于 ' + pad(stamp.getHours()) + ':' + pad(stamp.getMinutes())
       : (meta && meta.sample ? '示例数据' : '');
-
-    fitIndex();
   }
 
   function fail(message) {
@@ -151,7 +151,12 @@
         throw new Error((json && (json.message || json.msg)) || ('HTTP ' + res.status));
       }
       render(json.data, { time: json.time });
-      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      // 必须等字体加载完再排版：否则字体到位后的重排会让字号失准
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
+      fitIndex();
       // 抓图脚本据此读取数据日期与条数
       window.__POSTER_META__ = {
         date: String(json.data.date || ''),
